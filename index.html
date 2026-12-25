@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>꿀템 레이더 🛒 | 영상 속 추천템 모음</title>
+  <meta name="description" content="인스타그램 릴스·스레드에서 소개한 생활·주방·겨울 꿀템 링크 모음">
+  <style>
+    :root {
+      --bg: #f6f6f4;
+      --surface: #ffffff;
+      --surface-subtle: #efefe9;
+      --text: #18181b;
+      --text-muted: #52525b;
+      --border: #e4e4df;
+      --accent: #d97706;
+      --accent-soft: #fef3c7;
+      --accent-text: #92400e;
+      --disclosure-bg: #18181b;
+      --disclosure-text: #fafafa;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111113;
+        --surface: #1b1b1f;
+        --surface-subtle: #25252b;
+        --text: #f4f4f5;
+        --text-muted: #a1a1aa;
+        --border: #2c2c33;
+        --accent: #f59e0b;
+        --accent-soft: rgba(245, 158, 11, 0.18);
+        --accent-text: #fcd34d;
+        --disclosure-bg: #27272e;
+        --disclosure-text: #f4f4f5;
+        --shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.4;
+    }
+
+    .disclosure-bar {
+      background: var(--disclosure-bg);
+      color: var(--disclosure-text);
+      font-size: 12px;
+      line-height: 1.5;
+      text-align: center;
+      padding: 10px 16px;
+      letter-spacing: -0.01em;
+      word-break: keep-all;
+    }
+
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 20px 14px calc(40px + env(safe-area-inset-bottom));
+    }
+
+    .profile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #18181b 0%, #3f3f46 100%);
+      color: #fcd34d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+      border: 2px solid var(--border);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .handle {
+      margin: 3px 0 4px;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .bio {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-muted);
+      word-break: keep-all;
+    }
+
+    .search-box {
+      position: relative;
+      margin: 14px 0 10px;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 44px;
+      padding: 0 14px 0 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 15px;
+      opacity: 0.65;
+      pointer-events: none;
+    }
+
+    .filters {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .filters::-webkit-scrollbar { display: none; }
+
+    .filter-btn {
+      flex: 0 0 auto;
+      min-height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.12s ease, border-color 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .card:active {
+      transform: scale(0.98);
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+    }
+
+    .thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    .thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .new-pill {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: #18181b;
+      color: #fcd34d;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 6px;
+      letter-spacing: 0.02em;
+    }
+
+    .card-body {
+      padding: 10px 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .cat-tag {
+      font-weight: 600;
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 10px;
+    }
+
+    .title {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.35;
+      margin: 2px 0 0;
+      letter-spacing: -0.01em;
+      word-break: keep-all;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .cta {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+      padding: 36px 16px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    .socials {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 24px;
+    }
+
+    .social-link {
+      min-height: 40px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    footer {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+  </style>
+</head>
+<body>
+  <div class="disclosure-bar">
+    이 페이지는 쿠팡 파트너스 활동의 일환으로,<br>
+    이에 따른 일정액의 수수료를 제공받습니다.
+  </div>
+
+  <main class="wrap">
+    <section class="profile">
+      <div class="avatar" aria-hidden="true">🛒</div>
+      <h1>꿀템 레이더</h1>
+      <p class="handle">@cab0342</p>
+      <p class="bio">영상에서 보신 생활·주방·겨울 꿀템 모음</p>
+    </section>
+
+    <div class="search-box">
+      <span class="search-icon" aria-hidden="true">🔎</span>
+      <input
+        id="search"
+        class="search-input"
+        type="search"
+        placeholder="상품명 검색 (예: 옷걸이, 수세미)"
+        autocomplete="off"
+      >
+    </div>
+
+    <div class="filters" role="tablist" aria-label="카테고리 필터">
+      <button class="filter-btn active" data-cat="all" type="button">전체</button>
+      <button class="filter-btn" data-cat="생활·정리" type="button">생활·정리</button>
+      <button class="filter-btn" data-cat="청소·욕실" type="button">청소·욕실</button>
+      <button class="filter-btn" data-cat="뷰티·헤어" type="button">뷰티·헤어</button>
+      <button class="filter-btn" data-cat="차량·가전" type="button">차량·가전</button>
+    </div>
+
+    <section id="grid" class="grid" aria-label="추천 상품 바둑판 목록">
+      <a class="card" data-cat="생활·정리" data-keywords="한평한뼘 어깨뿔방지 논슬립 옷걸이 니트 옷장 정리" href="https://link.coupang.com/a/jMBqyJGE1c" target="_blank" rel="noopener noreferrer">
+        <div class="thumb-wrap">
+          <img class="thumb" src="assets/hanger.jpg" alt="한평한뼘 어깨뿔방지 논슬립 옷걸이 30개">
+          <span class="new-pill">NEW</span>
+        </div>
+        <div class="card-body">
+          <div class="meta"><span class="cat-tag">생활·정리</span><span>12.26</span></div>
+          <h2 class="title">한평한뼘 논슬립 옷걸이 30개</h2>
+          <div class="cta"><span>쿠팡에서 보기</span><span>→</span></div>
+        </div>
+      </a>
+
+      <a class="card" data-cat="뷰티·헤어" data-keywords="일리윤 레드이치 케어크림 겨울 건조 각질 보습" href="https://link.coupang.com/a/jLIXHVCqoS" target="_blank" rel="noopener noreferrer">
+        <div class="thumb-wrap">
+          <img class="thumb" src="assets/illiyoon.jpg" alt="일리윤 MD 레드이치 케어크림 330ml">
+        </div>
+        <div class="card-body">
+          <div class="meta"><span class="cat-tag">뷰티·헤어</span><span>12.25</span></div>
+          <h2 class="title">일리윤 MD 레드이치 케어크림 330ml</h2>
+          <div class="cta"><span>쿠팡에서 보기</span><span>→</span></div>
+        </div>
+      </a>
+
+      <a class="card" data-cat="청소·욕실" data-keywords="안셈 물때제거제 욕실 샤워부스 수전 유리 청소" href="https://link.coupang.com/a/jKVoJIcrmK" target="_blank" rel="noopener noreferrer">
+        <div class="thumb-wrap">
+          <img class="thumb" src="assets/ansem.jpg" alt="안셈 물때제거제 1L 대용량">
+        </div>
+        <div class="card-body">
+          <div class="meta"><span class="cat-tag">청소·욕실</span><span>12.25</span></div>
+          <h2 class="title">안셈 물때제거제 1L 대용량</h2>
+          <div class="cta"><span>쿠팡에서 보기</span><span>→</span></div>
+        </div>
+      </a>
+
+      <a class="card" data-cat="뷰티·헤어" data-keywords="달리프 잔머리 고정 스틱 헤어왁스 머리 스타일링" href="https://link.coupang.com/a/jJil659fpI" target="_blank" rel="noopener noreferrer">
+        <div class="thumb-wrap">
+          <img class="thumb" src="assets/daleaf.jpg" alt="달리프 잔머리 고정 스틱 헤어왁스 16g">
+        </div>
+        <div class="card-body">
+          <div class="meta"><span class="cat-tag">뷰티·헤어</span><span>12.24</span></div>
+          <h2 class="title">달리프 스틱 헤어왁스 16g</h2>
+          <div class="cta"><span>쿠팡에서 보기</span><span>→</span></div>
+        </div>
+      </a>
+
+      <a class="card" data-cat="청소·욕실" data-keywords="스카치브라이트 제로 스크래치 스펀지 수세미 설거지 주방" href="https://link.coupang.com/a/jIqHxpibCK" target="_blank" rel="noopener noreferrer">
+        <div class="thumb-wrap">
+          <img class="thumb" src="assets/sponge.jpg" alt="스카치브라이트 제로 스크래치 수세미 8개입">
+        </div>
+        <div class="card-body">
+          <div class="meta"><span class="cat-tag">청소·욕실</span><span>12.23</span></div>
+          <h2 class="title">스카치브라이트 수세미 8개입</h2>
+          <div class="cta"><span>쿠팡에서 보기</span><span>→</span></div>
+        </div>
+      </a>
+
+      <a class="card" data-cat="차량·가전" data-keywords="더클래스 불렛 타이거 코팅 물왁스 세차 발수 자동차" href="https://link.coupang.com/a/jHBoN14AXk" target="_blank" rel="noopener noreferrer">
+        <div class="thumb-wrap">
+          <img class="thumb" src="assets/wax.jpg" alt="더클래스 불렛 타이거 코팅 물왁스 500ml">
+        </div>
+        <div class="card-body">
+          <div class="meta"><span class="cat-tag">차량·가전</span><span>12.23</span></div>
+          <h2 class="title">더클래스 불렛 타이거 물왁스 500ml</h2>
+          <div class="cta"><span>쿠팡에서 보기</span><span>→</span></div>
+        </div>
+      </a>
+
+      <a class="card" data-cat="차량·가전" data-keywords="홈플래닛 초음파 가습기 4L 대용량 겨울 건조" href="https://link.coupang.com/a/jGJBk85g9Q" target="_blank" rel="noopener noreferrer">
+        <div class="thumb-wrap">
+          <img class="thumb" src="assets/humidifier.jpg" alt="홈플래닛 초음파 가습기 4L">
+        </div>
+        <div class="card-body">
+          <div class="meta"><span class="cat-tag">차량·가전</span><span>12.22</span></div>
+          <h2 class="title">홈플래닛 초음파 가습기 4L</h2>
+          <div class="cta"><span>쿠팡에서 보기</span><span>→</span></div>
+        </div>
+      </a>
+    </section>
+
+    <div class="socials">
+      <a class="social-link" href="https://www.instagram.com/cab0342" target="_blank" rel="noopener noreferrer">📸 Instagram</a>
+      <a class="social-link" href="https://www.threads.com/@cab0342" target="_blank" rel="noopener noreferrer">🧵 Threads</a>
+    </div>
+
+    <footer>
+      가격·재고·구성은 쿠팡 기준 시점에 따라 변동될 수 있습니다.<br>
+      영상 및 일부 이미지는 AI를 활용해 제작되었습니다.
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const search = document.getElementById('search');
+      const buttons = Array.from(document.querySelectorAll('.filter-btn'));
+      const cards = Array.from(document.querySelectorAll('.card'));
+      const grid = document.getElementById('grid');
+      let currentCat = 'all';
+
+      const empty = document.createElement('div');
+      empty.className = 'empty';
+      empty.textContent = '찾으시는 상품이 없어요. 다른 단어로 검색해 보세요.';
+      empty.hidden = true;
+      grid.appendChild(empty);
+
+      function apply() {
+        const q = (search.value || '').trim().toLowerCase();
+        let shown = 0;
+        cards.forEach((card) => {
+          const catOk = currentCat === 'all' || card.dataset.cat === currentCat;
+          const hay = (card.textContent + ' ' + (card.dataset.keywords || '')).toLowerCase();
+          const qOk = !q || hay.includes(q);
+          const visible = catOk && qOk;
+          card.hidden = !visible;
+          if (visible) shown += 1;
+        });
+        empty.hidden = shown > 0;
+      }
+
+      search.addEventListener('input', apply);
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          buttons.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentCat = btn.dataset.cat;
+          apply();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
